@@ -47,6 +47,15 @@ function getInitials(title) {
   return title.slice(0, 2).toUpperCase();
 }
 
+function renderAvatarFallback(avatarEl, name) {
+  avatarEl.textContent = "";
+  avatarEl.classList.add("is-placeholder");
+  const initials = document.createElement("span");
+  initials.className = "avatar-initials";
+  initials.textContent = getInitials(name || "VA");
+  avatarEl.appendChild(initials);
+}
+
 function renderHero(profile) {
   document.title = profile.name || "Portfolio";
 
@@ -55,15 +64,45 @@ function renderHero(profile) {
     heroEl.style.setProperty("--hero-bg", `url("${profile.heroImage}")`);
   }
 
+  const avatarEl = document.getElementById("profile-avatar");
+  if (avatarEl) {
+    if (profile.avatar && isSafeUrl(profile.avatar)) {
+      avatarEl.textContent = "";
+      avatarEl.classList.remove("is-placeholder");
+      const img = document.createElement("img");
+      img.className = "avatar-img";
+      img.src = profile.avatar;
+      img.alt = profile.name || "Profile photo";
+      img.addEventListener("error", () =>
+        renderAvatarFallback(avatarEl, profile.name)
+      );
+      avatarEl.appendChild(img);
+    } else {
+      renderAvatarFallback(avatarEl, profile.name);
+    }
+  }
+
   const nameEl = document.getElementById("profile-name");
   if (nameEl) nameEl.textContent = profile.name;
 
   const taglineEl = document.getElementById("profile-tagline");
   if (taglineEl) taglineEl.textContent = profile.tagline || "";
 
+  const overviewEl = document.getElementById("profile-overview");
+  if (overviewEl) {
+    overviewEl.textContent = profile.overview || "";
+    overviewEl.hidden = !profile.overview;
+  }
+
   const resumeLink = document.getElementById("nav-resume");
   if (resumeLink && isSafeUrl(profile.resumeUrl)) {
     resumeLink.href = profile.resumeUrl;
+  }
+
+  const resumeIconSlot = document.getElementById("nav-resume-icon");
+  if (resumeIconSlot) {
+    resumeIconSlot.textContent = "";
+    resumeIconSlot.appendChild(createIcon("external", "nav-ext-svg"));
   }
 
   const contactsEl = document.getElementById("contact-list");
@@ -644,6 +683,52 @@ class ProjectsController {
   }
 }
 
+function setupSectionScrollSpy() {
+  const navLinks = [...document.querySelectorAll(".sidebar-nav a[data-section]")];
+  if (navLinks.length === 0) return;
+
+  const sections = navLinks
+    .map((link) => ({
+      id: link.dataset.section,
+      link,
+      el: document.getElementById(link.dataset.section),
+    }))
+    .filter((entry) => Boolean(entry.el));
+
+  if (sections.length === 0) return;
+
+  const setActive = (id) => {
+    for (const entry of sections) {
+      const isCurrent = entry.id === id;
+      entry.link.classList.toggle("is-active", isCurrent);
+      if (isCurrent) {
+        entry.link.setAttribute("aria-current", "true");
+      } else {
+        entry.link.removeAttribute("aria-current");
+      }
+    }
+  };
+
+  for (const entry of sections) {
+    entry.link.addEventListener("click", () => setActive(entry.id));
+  }
+
+  const updateFromScroll = () => {
+    const threshold = window.innerHeight * 0.35;
+    let activeId = sections[0].id;
+    for (const entry of sections) {
+      const rect = entry.el.getBoundingClientRect();
+      if (rect.top <= threshold) {
+        activeId = entry.id;
+      }
+    }
+    setActive(activeId);
+  };
+
+  window.addEventListener("scroll", updateFromScroll, { passive: true });
+  updateFromScroll();
+}
+
 function setupBackToTop() {
   const btn = document.getElementById("back-to-top");
   if (!btn) return;
@@ -665,6 +750,7 @@ function setupBackToTop() {
 
 async function init() {
   setupBackToTop();
+  setupSectionScrollSpy();
 
   const refreshBtn = document.getElementById("projects-refresh");
   if (refreshBtn) {

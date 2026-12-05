@@ -1,6 +1,8 @@
 {
   "name": "Victor Araujo",
   "tagline": "Software Engineer · Seattle, WA",
+  "avatar": "",
+  "overview": "Software engineer based in Seattle, WA. I enjoy building full-stack web apps, interactive games, and practical tools.",
   "heroImage": "./assets/images/seattle.jpg",
   "favicon": "./assets/bolt.png",
   "resumeUrl": "./assets/resume.pdf",

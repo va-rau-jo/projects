@@ -51,10 +51,11 @@ Add an entry under `"overrides"` keyed by the exact GitHub repository name (case
 - **Override or suppress live link**: set `"liveUrl": "https://..."` (or `null` to hide an auto-detected link).
 - **Add an external/team project**: add an entry to `"externalProjects"` with a `"lastUpdated"` ISO date so it sorts alongside GitHub repos.
 
-### Update experience, contact links, or resume (`data/profile.json`)
+### Update profile photo, overview, experience, or resume (`data/profile.json`)
 
-- Edit `data/profile.json` to add new roles, update contact links, or change your tagline.
-- Replace `assets/resume.pdf` with an updated resume anytime.
+- **Profile photo**: place your photo in `assets/images/` (for example `assets/images/profile.jpg`) and set `"avatar": "./assets/images/profile.jpg"` in `data/profile.json`. Leave `"avatar": ""` to show the monogram placeholder.
+- **Brief overview & bio**: edit `"tagline"`, `"overview"`, `"contacts"`, or `"experiences"` in `data/profile.json`.
+- **Resume**: replace `assets/resume.pdf` with an updated resume anytime.
 
 ## Publishing to GitHub Pages
 
