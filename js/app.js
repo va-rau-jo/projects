@@ -435,14 +435,76 @@ class ProjectsController {
     this.config = config;
     this.projects = [];
     this.activeFilter = "all";
+    this.searchQuery = "";
     this.gridEl = document.getElementById("projects-grid");
     this.filtersEl = document.getElementById("projects-filters");
     this.statusEl = document.getElementById("projects-status");
     this.refreshBtn = document.getElementById("projects-refresh");
+    this.searchInput = document.getElementById("projects-search");
+    this.searchClearBtn = document.getElementById("projects-search-clear");
+
+    const searchIconWrap = document.getElementById("projects-search-icon");
+    if (searchIconWrap) {
+      searchIconWrap.textContent = "";
+      searchIconWrap.appendChild(createIcon("search", "search-icon"));
+    }
+
+    if (this.searchClearBtn) {
+      this.searchClearBtn.textContent = "";
+      this.searchClearBtn.appendChild(createIcon("close", "btn-icon"));
+      this.searchClearBtn.addEventListener("click", () => {
+        this.setSearchQuery("");
+        this.searchInput?.focus();
+      });
+    }
+
+    if (this.searchInput) {
+      this.searchInput.addEventListener("input", (event) => {
+        this.setSearchQuery(event.target.value);
+      });
+      this.searchInput.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && this.searchQuery) {
+          event.preventDefault();
+          this.setSearchQuery("");
+        }
+      });
+    }
 
     if (this.refreshBtn) {
       this.refreshBtn.addEventListener("click", () => this.load());
     }
+  }
+
+  setSearchQuery(value) {
+    this.searchQuery = value;
+    if (this.searchInput && this.searchInput.value !== value) {
+      this.searchInput.value = value;
+    }
+    if (this.searchClearBtn) {
+      this.searchClearBtn.hidden = value.trim().length === 0;
+    }
+    this.renderGrid();
+  }
+
+  matchesSearch(project) {
+    const trimmed = this.searchQuery.trim().toLowerCase();
+    if (!trimmed) return true;
+
+    const tokens = trimmed.split(/\s+/);
+    const haystack = [
+      project.title,
+      project.repoName,
+      project.description,
+      project.language,
+      project.contribution,
+      ...(project.features || []),
+      ...(project.technologies || []).map((t) => t.name),
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+
+    return tokens.every((token) => haystack.includes(token));
   }
 
   setLoading(isLoading) {
@@ -528,19 +590,41 @@ class ProjectsController {
     this.gridEl.textContent = "";
 
     const filtered = this.projects.filter((p) => {
-      if (this.activeFilter === "all") return true;
-      if (this.activeFilter === "live") return Boolean(p.liveUrl);
-      if (this.activeFilter.startsWith("lang:")) {
-        return p.language === this.activeFilter.slice(5);
+      if (this.activeFilter === "live" && !p.liveUrl) return false;
+      if (
+        this.activeFilter.startsWith("lang:") &&
+        p.language !== this.activeFilter.slice(5)
+      ) {
+        return false;
       }
-      return true;
+      return this.matchesSearch(p);
     });
 
     if (filtered.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "projects-empty";
-      empty.textContent = "No projects match this filter.";
-      this.gridEl.appendChild(empty);
+      const emptyWrap = document.createElement("div");
+      emptyWrap.className = "projects-empty";
+
+      const msg = document.createElement("p");
+      const trimmed = this.searchQuery.trim();
+      msg.textContent = trimmed
+        ? `No projects match "${trimmed}".`
+        : "No projects match this filter.";
+      emptyWrap.appendChild(msg);
+
+      if (trimmed || this.activeFilter !== "all") {
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "reset-filters-btn";
+        resetBtn.textContent = "Reset search & filters";
+        resetBtn.addEventListener("click", () => {
+          this.activeFilter = "all";
+          this.setSearchQuery("");
+          this.renderFilters();
+        });
+        emptyWrap.appendChild(resetBtn);
+      }
+
+      this.gridEl.appendChild(emptyWrap);
       return;
     }
 

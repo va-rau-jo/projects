@@ -81,12 +81,32 @@
                 <span>Refresh</span>
               </button>
             </div>
-            <div
-              id="projects-filters"
-              class="projects-filters"
-              role="group"
-              aria-label="Filter projects"
-            ></div>
+            <div class="projects-controls">
+              <div class="projects-search-wrap">
+                <span id="projects-search-icon" class="search-icon-wrap" aria-hidden="true"></span>
+                <input
+                  id="projects-search"
+                  type="search"
+                  class="projects-search-input"
+                  placeholder="Search projects by name, tech, or description…"
+                  aria-label="Search projects"
+                  autocomplete="off"
+                />
+                <button
+                  id="projects-search-clear"
+                  type="button"
+                  class="search-clear-btn"
+                  aria-label="Clear search"
+                  hidden
+                ></button>
+              </div>
+              <div
+                id="projects-filters"
+                class="projects-filters"
+                role="group"
+                aria-label="Filter projects"
+              ></div>
+            </div>
           </div>
 
           <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
