@@ -1,0 +1,119 @@
+{
+  "name": "Victor Araujo",
+  "tagline": "Software Engineer · Seattle, WA",
+  "heroImage": "./assets/images/seattle.jpg",
+  "favicon": "./assets/bolt.png",
+  "resumeUrl": "./assets/resume.pdf",
+  "contacts": [
+    {
+      "label": "Email",
+      "href": "mailto:v.jobs@lunenetworks.com",
+      "icon": "email"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/v-araujo/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/va-rau-jo",
+      "icon": "github"
+    }
+  ],
+  "companyLogos": {
+    "facebook": "./assets/images/facebook.png",
+    "google": "./assets/images/google.png",
+    "microsoft": "./assets/images/microsoft.png"
+  },
+  "experiences": [
+    {
+      "company": "Facebook",
+      "role": "Software Engineering Intern",
+      "team": "Small Business Products",
+      "startDate": "August 2021",
+      "endDate": "November 2021",
+      "location": "Seattle, WA",
+      "remote": true,
+      "accomplishments": [
+        "Implemented several coupon flows for Facebook and Facebook Lite advertisers on web and mobile",
+        "Introduced mobile coupon end-to-end testing and set up experiments to measure impact of launched experiences"
+      ],
+      "technologies": [
+        { "name": "React", "icon": "./assets/icons/tech/react.png" },
+        { "name": "Hack", "icon": "./assets/icons/tech/hack.png" },
+        { "name": "End-to-end testing", "icon": "./assets/icons/tech/testing.png" }
+      ]
+    },
+    {
+      "company": "Google",
+      "role": "Software Engineering Intern",
+      "team": "Meet Reliability",
+      "startDate": "June 2021",
+      "endDate": "August 2021",
+      "location": "Seattle, WA",
+      "remote": true,
+      "accomplishments": [
+        "Designed and implemented a visualization tool for internal debugging of Google Meet meetings",
+        "Implemented front-end with dependency injection and created mocks for unit tests"
+      ],
+      "technologies": [
+        { "name": "JavaScript", "icon": "./assets/icons/tech/javascript.png" },
+        { "name": "Java", "icon": "./assets/icons/tech/java.png" },
+        { "name": "Mock testing", "icon": "./assets/icons/tech/testing.png" },
+        { "name": "Dependency Injection", "icon": "./assets/icons/tech/dependency_injection.png" }
+      ]
+    },
+    {
+      "company": "Facebook",
+      "role": "Software Engineering Intern",
+      "team": "Localization",
+      "startDate": "June 2020",
+      "endDate": "September 2020",
+      "location": "Seattle, WA",
+      "remote": true,
+      "accomplishments": [
+        "Designed and implemented custom review flow to reduce translation query waste",
+        "Created a Workplace chat bot, internal task bot, and query comparison tool"
+      ],
+      "technologies": [
+        { "name": "React", "icon": "./assets/icons/tech/react.png" },
+        { "name": "Hack", "icon": "./assets/icons/tech/hack.png" }
+      ]
+    },
+    {
+      "company": "Facebook",
+      "role": "Facebook University Intern",
+      "startDate": "June 2019",
+      "endDate": "August 2019",
+      "location": "Menlo Park, CA",
+      "remote": false,
+      "accomplishments": [
+        "Participated in a 3-week industry level Android development course",
+        "Developed a unique Android app using Java front-end and Heroku back-end"
+      ],
+      "technologies": [
+        { "name": "Android", "icon": "./assets/icons/tech/android.png" },
+        { "name": "Java", "icon": "./assets/icons/tech/java.png" },
+        { "name": "Heroku", "icon": "./assets/icons/tech/heroku.png" }
+      ]
+    },
+    {
+      "company": "Microsoft",
+      "role": "Software Engineering Intern",
+      "startDate": "June 2018",
+      "endDate": "August 2018",
+      "location": "Bellevue, WA",
+      "remote": false,
+      "accomplishments": [
+        "Developed an internal web-app built with MVC Razor Pages and JavaScript",
+        "Deployed for the Cortana On-the-go and Bing Maps Measurement Team"
+      ],
+      "technologies": [
+        { "name": "C#", "icon": "./assets/icons/tech/csharp.png" },
+        { "name": ".NET", "icon": "./assets/icons/tech/dotnet.png" },
+        { "name": "JavaScript", "icon": "./assets/icons/tech/javascript.png" }
+      ]
+    }
+  ]
+}

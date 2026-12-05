@@ -1,0 +1,142 @@
+{
+  "githubUsername": "va-rau-jo",
+  "excludedRepos": [
+    "projects",
+    "va-rau-jo.github.io",
+    "bl_racer",
+    "SimpleToDo",
+    "Flixster",
+    "Bitter",
+    "SimpleChat",
+    "binstagram"
+  ],
+  "overrides": {
+    "Trender": {
+      "title": "Trender",
+      "description": "A web application utilizing the Spotify API to track monthly playlists and improve playlist management.",
+      "image": "./assets/images/trender.png",
+      "liveUrl": "https://spotify-trender.herokuapp.com/",
+      "liveLabel": "Try it",
+      "extraSources": [
+        {
+          "label": "Server",
+          "url": "https://github.com/va-rau-jo/Trender-Server"
+        }
+      ],
+      "contribution": "I was the sole contributor to this project, developing both the server and client.",
+      "features": [
+        "Users can view their Spotify playlists and songs",
+        "Songs can be compared across monthly playlists",
+        "Users can play the songs in their monthly playlists through the web app",
+        "Playlist manager allowing for easy combining of playlists"
+      ],
+      "technologies": [
+        { "name": "React", "icon": "./assets/icons/tech/react.png" },
+        { "name": "Node", "icon": "./assets/icons/tech/node.png" },
+        { "name": "JavaScript", "icon": "./assets/icons/tech/javascript.png" },
+        { "name": "Spotify API", "icon": "./assets/icons/tech/spotify.png" },
+        { "name": "Heroku", "icon": "./assets/icons/tech/heroku.png" }
+      ]
+    },
+    "wordle-solver": {
+      "title": "Wordle Solver",
+      "description": "A solver for the popular word game \"Wordle\", where you must guess a random 5-letter word within 6 guesses based on letter placement feedback.",
+      "image": "./assets/images/wordle_solver.png",
+      "liveUrl": "https://www.youtube.com/watch?v=1_51c_6ueUY",
+      "liveLabel": "Watch Demo",
+      "contribution": "I was the sole contributor to this project.",
+      "features": [
+        "Used Selenium to open a local browser and connect to the Wordle clone website",
+        "Developed a custom algorithm to solve Wordles in 6 guesses or less",
+        "Input answers using the Selenium browser driver and interpreted results by scraping the web page"
+      ],
+      "technologies": [
+        { "name": "Node", "icon": "./assets/icons/tech/node.png" },
+        { "name": "JavaScript", "icon": "./assets/icons/tech/javascript.png" },
+        { "name": "Selenium", "icon": "./assets/icons/tech/selenium.png" }
+      ]
+    },
+    "brights_law": {
+      "title": "BL Racer",
+      "description": "A multiplayer game inspired by Bright's Law. Using the 3 numbers provided and addition, subtraction, multiplication, or division, reach a multiple of 10 before your opponent!",
+      "image": "./assets/images/bl_racer.png",
+      "extraSources": [
+        {
+          "label": "Client",
+          "url": "https://github.com/va-rau-jo/bl_racer"
+        }
+      ],
+      "contribution": "I was the sole contributor to this project, developing both the server and client.",
+      "features": [
+        "Allows for creating and joining of private lobbies",
+        "Customizable number of rounds and other game settings",
+        "Handles asynchronous user input and network delays to time players"
+      ],
+      "technologies": [
+        { "name": "React", "icon": "./assets/icons/tech/react.png" },
+        { "name": "Node", "icon": "./assets/icons/tech/node.png" },
+        { "name": "Java", "icon": "./assets/icons/tech/java.png" }
+      ]
+    }
+  },
+  "externalProjects": [
+    {
+      "id": "uw-service-learning",
+      "title": "UW Service-Learning Website",
+      "description": "A website connecting volunteer health and community care organizations to students.",
+      "image": "./assets/images/servicelearning.png",
+      "liveUrl": "https://servicelearning.washington.edu/",
+      "liveLabel": "Visit Site",
+      "sources": [
+        {
+          "label": "Sign-up App",
+          "url": "https://github.com/wwami-pipeline/sign-up-website"
+        },
+        {
+          "label": "Admin App",
+          "url": "https://github.com/wwami-pipeline/admin-website"
+        }
+      ],
+      "contribution": "I created the initial landing page and implemented the filterable list of opportunities.",
+      "features": [
+        "Users can view and filter opportunities by region",
+        "Detailed view opens when an opportunity is clicked",
+        "Admins can create and delete events through the admin website"
+      ],
+      "language": "JavaScript",
+      "technologies": [
+        { "name": "React", "icon": "./assets/icons/tech/react.png" },
+        { "name": "Firebase", "icon": "./assets/icons/tech/firebase.png" },
+        { "name": "JavaScript", "icon": "./assets/icons/tech/javascript.png" }
+      ],
+      "lastUpdated": "2019-12-01T00:00:00Z"
+    },
+    {
+      "id": "track-my-internships",
+      "title": "Track My Internships",
+      "description": "Helps organize recruiter emails and automatically track recruitment stages when applying to many jobs or internships.",
+      "image": "./assets/images/tmi.png",
+      "sources": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/bryanjlim/internship-tracker"
+        }
+      ],
+      "contribution": "I connected Google's Natural Language Processing API to our application and interpreted its results to display on the front-end.",
+      "features": [
+        "Uses the Gmail API to access emails and filters by email domains",
+        "Leverages Google's Natural Language Processing library to get the tone and keywords of an email",
+        "Allows for user toggling of specific emails and email domains"
+      ],
+      "language": "JavaScript",
+      "technologies": [
+        { "name": "React", "icon": "./assets/icons/tech/react.png" },
+        { "name": "Gmail API", "icon": "./assets/icons/tech/gmail.png" },
+        { "name": "Google Cloud Platform", "icon": "./assets/icons/tech/gcp.png" },
+        { "name": "Firebase", "icon": "./assets/icons/tech/firebase.png" },
+        { "name": "JavaScript", "icon": "./assets/icons/tech/javascript.png" }
+      ],
+      "lastUpdated": "2019-09-01T00:00:00Z"
+    }
+  ]
+}
