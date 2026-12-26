@@ -142,18 +142,43 @@ export async function fetchGitHubRepos(username) {
   }
 }
 
-function normalizeSources(primaryUrl, extraSources = []) {
-  const sources = [];
-  if (primaryUrl && isSafeUrl(primaryUrl)) {
-    sources.push({ label: "GitHub", url: primaryUrl });
-  }
+function normalizeSources(primaryUrl, extraSources = [], primaryLabel = null) {
+  const extras = [];
   for (const item of extraSources) {
     if (typeof item === "string" && isSafeUrl(item)) {
-      sources.push({ label: "Repo", url: item });
+      extras.push({ label: "Repo", url: item });
     } else if (item && typeof item === "object" && isSafeUrl(item.url)) {
-      sources.push({ label: item.label || "GitHub", url: item.url });
+      extras.push({ label: item.label || "GitHub", url: item.url });
     }
   }
+
+  let resolvedPrimaryLabel = primaryLabel || "GitHub";
+  if (!primaryLabel) {
+    const extraLabels = new Set(extras.map((s) => s.label.trim().toLowerCase()));
+    if (extraLabels.has("server") && !extraLabels.has("client")) {
+      resolvedPrimaryLabel = "Client";
+    } else if (extraLabels.has("client") && !extraLabels.has("server")) {
+      resolvedPrimaryLabel = "Server";
+    }
+  }
+
+  const sources = [];
+  if (primaryUrl && isSafeUrl(primaryUrl)) {
+    sources.push({ label: resolvedPrimaryLabel, url: primaryUrl });
+  }
+  sources.push(...extras);
+
+  const clientIdx = sources.findIndex(
+    (s) => s.label.trim().toLowerCase() === "client"
+  );
+  const serverIdx = sources.findIndex(
+    (s) => s.label.trim().toLowerCase() === "server"
+  );
+  if (clientIdx !== -1 && serverIdx !== -1 && clientIdx > serverIdx) {
+    const [clientSource] = sources.splice(clientIdx, 1);
+    sources.splice(serverIdx, 0, clientSource);
+  }
+
   return sources;
 }
 
@@ -218,9 +243,15 @@ export function mergeProjects(repos, config) {
       title: override?.title || formatRepoTitle(repo.name),
       description: override?.description || repo.description || "",
       image: override?.image || null,
+      imagePosition: override?.imagePosition || null,
       liveUrl,
       liveLabel: override?.liveLabel || "Try it",
-      sources: normalizeSources(repo.html_url, override?.extraSources),
+      sources: normalizeSources(
+        repo.html_url,
+        override?.extraSources,
+        override?.sourceLabel
+      ),
+      isPrivate: Boolean(override?.isPrivate),
       contribution: override?.contribution || null,
       features: Array.isArray(override?.features) ? override.features : [],
       language: override?.language || repo.language || null,
@@ -252,9 +283,12 @@ export function mergeProjects(repos, config) {
       title: ext.title,
       description: ext.description || "",
       image: ext.image || null,
+      imagePosition: ext.imagePosition || null,
       liveUrl: normalizeUrl(ext.liveUrl),
       liveLabel: ext.liveLabel || "Visit Site",
       sources,
+      isPrivate:
+        typeof ext.isPrivate === "boolean" ? ext.isPrivate : sources.length === 0,
       contribution: ext.contribution || null,
       features: Array.isArray(ext.features) ? ext.features : [],
       language: ext.language || null,

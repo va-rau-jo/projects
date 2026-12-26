@@ -19,12 +19,6 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-To compare the alternate minimal theme branch:
-
-```bash
-git checkout minimal-theme
-```
-
 ## Customizing Content
 
 ### Add or edit a project description (`data/projects.json`)
@@ -49,7 +43,7 @@ Add an entry under `"overrides"` keyed by the exact GitHub repository name (case
 
 - **Hide a repo**: add its name to `"excludedRepos"` or set `"hidden": true` inside its override.
 - **Override or suppress live link**: set `"liveUrl": "https://..."` (or `null` to hide an auto-detected link).
-- **Add an external/team project**: add an entry to `"externalProjects"` with a `"lastUpdated"` ISO date so it sorts alongside GitHub repos.
+- **Add an external, team, or private project**: add an entry to `"externalProjects"` with a `"lastUpdated"` ISO date so it sorts alongside GitHub repos. Set `"isPrivate": true` (and omit `"sources"`) to display a **Private repo** badge while still linking a live deployment via `"liveUrl"`.
 
 ### Update profile photo, overview, experience, or resume (`data/profile.json`)
 

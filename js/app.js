@@ -60,8 +60,9 @@ function renderHero(profile) {
   document.title = profile.name || "Portfolio";
 
   const heroEl = document.getElementById("hero");
-  if (heroEl && profile.heroImage) {
-    heroEl.style.setProperty("--hero-bg", `url("${profile.heroImage}")`);
+  if (heroEl && profile.heroImage && isSafeUrl(profile.heroImage)) {
+    const resolvedHeroUrl = new URL(profile.heroImage, document.baseURI).href;
+    heroEl.style.setProperty("--hero-bg", `url("${resolvedHeroUrl}")`);
   }
 
   const avatarEl = document.getElementById("profile-avatar");
@@ -94,17 +95,6 @@ function renderHero(profile) {
     overviewEl.hidden = !profile.overview;
   }
 
-  const resumeLink = document.getElementById("nav-resume");
-  if (resumeLink && isSafeUrl(profile.resumeUrl)) {
-    resumeLink.href = profile.resumeUrl;
-  }
-
-  const resumeIconSlot = document.getElementById("nav-resume-icon");
-  if (resumeIconSlot) {
-    resumeIconSlot.textContent = "";
-    resumeIconSlot.appendChild(createIcon("external", "nav-ext-svg"));
-  }
-
   const contactsEl = document.getElementById("contact-list");
   if (contactsEl) {
     contactsEl.textContent = "";
@@ -129,14 +119,11 @@ function renderHero(profile) {
   }
 }
 
-function renderExperiences(profile) {
-  const listEl = document.getElementById("experience-timeline");
+function renderExperienceTimeline(listEl, experiences, logos) {
   if (!listEl) return;
   listEl.textContent = "";
 
-  const logos = profile.companyLogos || {};
-
-  (profile.experiences || []).forEach((exp, idx) => {
+  (experiences || []).forEach((exp, idx) => {
     const item = document.createElement("article");
     item.className = `timeline-item ${idx % 2 === 0 ? "is-left" : "is-right"}`;
 
@@ -209,12 +196,26 @@ function renderExperiences(profile) {
 
     card.appendChild(meta);
 
+    if (exp.summary) {
+      const summary = document.createElement("p");
+      summary.className = "exp-summary";
+      summary.textContent = exp.summary;
+      card.appendChild(summary);
+    }
+
     if (Array.isArray(exp.accomplishments) && exp.accomplishments.length > 0) {
       const ul = document.createElement("ul");
       ul.className = "exp-bullets";
       for (const bullet of exp.accomplishments) {
         const li = document.createElement("li");
-        li.textContent = bullet;
+        if (bullet && typeof bullet === "object" && bullet.title) {
+          const lead = document.createElement("strong");
+          lead.className = "exp-bullet-lead";
+          lead.textContent = `${bullet.title}: `;
+          li.append(lead, document.createTextNode(bullet.text || ""));
+        } else {
+          li.textContent = String(bullet);
+        }
         ul.appendChild(li);
       }
       card.appendChild(ul);
@@ -248,6 +249,20 @@ function renderExperiences(profile) {
   });
 }
 
+function renderExperiences(profile) {
+  const logos = profile.companyLogos || {};
+  renderExperienceTimeline(
+    document.getElementById("job-experience-timeline"),
+    profile.jobExperiences || [],
+    logos
+  );
+  renderExperienceTimeline(
+    document.getElementById("intern-experience-timeline"),
+    profile.internExperiences || profile.experiences || [],
+    logos
+  );
+}
+
 function buildProjectCard(project) {
   const card = document.createElement("article");
   card.className = "project-card";
@@ -265,6 +280,9 @@ function buildProjectCard(project) {
     img.src = project.image;
     img.alt = `${project.title} preview`;
     img.loading = "lazy";
+    if (project.imagePosition) {
+      img.style.objectPosition = project.imagePosition;
+    }
     media.appendChild(img);
   } else {
     const placeholder = document.createElement("div");
@@ -399,7 +417,10 @@ function buildProjectCard(project) {
     ? "project-desc"
     : "project-desc is-empty";
   desc.textContent =
-    project.description || "Explore the source code and README on GitHub.";
+    project.description ||
+    (project.isPrivate
+      ? "Private repository."
+      : "Explore the source code and README on GitHub.");
   body.appendChild(desc);
 
   // Technologies strip
@@ -451,6 +472,17 @@ function buildProjectCard(project) {
       document.createTextNode(src.label || "GitHub")
     );
     actions.appendChild(srcBtn);
+  }
+
+  if (project.isPrivate) {
+    const privateBadge = document.createElement("span");
+    privateBadge.className = "private-repo-badge";
+    privateBadge.title = "Source repository is private";
+    privateBadge.append(
+      createIcon("lock", "btn-icon"),
+      document.createTextNode("Private repo")
+    );
+    actions.appendChild(privateBadge);
   }
 
   if (project.stars > 0) {
@@ -726,7 +758,9 @@ function setupSectionScrollSpy() {
   };
 
   window.addEventListener("scroll", updateFromScroll, { passive: true });
+  window.addEventListener("resize", updateFromScroll, { passive: true });
   updateFromScroll();
+  return updateFromScroll;
 }
 
 function setupBackToTop() {
@@ -750,7 +784,7 @@ function setupBackToTop() {
 
 async function init() {
   setupBackToTop();
-  setupSectionScrollSpy();
+  const updateScrollSpy = setupSectionScrollSpy();
 
   const refreshBtn = document.getElementById("projects-refresh");
   if (refreshBtn) {
@@ -767,9 +801,11 @@ async function init() {
 
   renderHero(profile);
   renderExperiences(profile);
+  updateScrollSpy?.();
 
   const controller = new ProjectsController(projectsConfig);
   await controller.load();
+  updateScrollSpy?.();
 }
 
 init().catch((err) => {

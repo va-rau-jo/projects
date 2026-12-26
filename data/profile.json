@@ -21,6 +21,11 @@
       "label": "GitHub",
       "href": "https://github.com/va-rau-jo",
       "icon": "github"
+    },
+    {
+      "label": "Resume",
+      "href": "./assets/resume.pdf",
+      "icon": "fileText"
     }
   ],
   "companyLogos": {
@@ -28,7 +33,79 @@
     "google": "./assets/images/google.png",
     "microsoft": "./assets/images/microsoft.png"
   },
-  "experiences": [
+  "jobExperiences": [
+    {
+      "company": "Google",
+      "role": "Software Engineer II",
+      "team": "Google Meet AI Modeling Team",
+      "startDate": "May 2024",
+      "endDate": "Present",
+      "summary": "Building evaluation infrastructure, experimentation tooling, and applied LLM features for Gemini in Google Meet (\"Take notes for me\").",
+      "accomplishments": [
+        {
+          "title": "Automated LLM Evaluation Infrastructure",
+          "text": "Designed, scaled, and migrated a modular LLM-as-a-judge automated evaluation framework across core meeting-intelligence surfaces (executive summaries, meeting recaps, action items, decisions, and multilingual adherence), combining rubric-based model judges with deterministic text-extraction scoring to reduce release evaluation turnaround from weeks of manual review to hours."
+        },
+        {
+          "title": "Cross-Team Evaluation Data & Multilingual Pipelines",
+          "text": "Co-architected a unified evaluation dataset generation and curation pipeline adopted across multiple Google Meet AI teams. Designed and built an automated multilingual dataset translation pipeline with multi-stage quality verification (structural invariants, LLM groundedness and fluency checks, back-translation validation, and human calibration diffs), compressing per-language dataset creation from weeks to hours."
+        },
+        {
+          "title": "Applied LLM Modeling & Model Migrations",
+          "text": "Led modeling, prompt engineering, and launch execution for redesigned executive meeting summaries across 8+ languages. Drove production LLM migrations and reasoning/compute cost-quality optimizations to improve output groundedness and formatting consistency while controlling serving overhead."
+        },
+        {
+          "title": "Transcript & Entity Accuracy Modeling",
+          "text": "Designed, evaluated, and launched multilingual LLM modeling improvements to enhance proper-noun, acronym, and domain-terminology accuracy in Google Meet transcripts and notes, supported by custom entity-accuracy evaluation tooling."
+        },
+        {
+          "title": "Experimentation Infrastructure & Technical Leadership",
+          "text": "Built shared offline experimentation tooling, hosted notebook workflows, and unified human-evaluation templates to accelerate team iteration. Authored cross-team technical design docs, delivered internal tech talks on LLM evaluation systems, mentored peers and interns, and served as a technical interviewer."
+        }
+      ],
+      "technologies": [
+        { "name": "Python" },
+        { "name": "LLM Evaluation" },
+        { "name": "Prompt Engineering" },
+        { "name": "Distributed Data Pipelines" },
+        { "name": "Experimentation" }
+      ]
+    },
+    {
+      "company": "Google",
+      "role": "Software Engineer I",
+      "team": "Google Meet Recording Team",
+      "startDate": "Aug 2022",
+      "endDate": "May 2024",
+      "summary": "Designed and operated distributed backend services, storage migrations, and experimentation workflows powering Google Meet recording and livestreaming.",
+      "accomplishments": [
+        {
+          "title": "Data Residency & Regionalized Infrastructure",
+          "text": "Designed, implemented, and launched regionally partitioned backend services, distributed database queues, and traffic-routing pipelines to support Google Workspace Data Regions compliance for Google Meet recordings. Built regionalized storage migrations and automated recovery tooling to improve latency and meet enterprise residency requirements."
+        },
+        {
+          "title": "Recording Delivery Pipelines & Notifications",
+          "text": "Led the end-to-end migration of specialized recording workflows onto a unified delivery pipeline behind staged experiments, deprecating legacy infrastructure. Built asynchronous backend services and templating pipelines in Java and Kotlin (with coroutines) to consolidate post-meeting artifact email notifications (recordings, transcripts, and chat logs)."
+        },
+        {
+          "title": "Product Features & Experimentation",
+          "text": "Implemented and launched backend eligibility APIs to surface clear recording-unavailable reasons across complex moderation and breakout-room states. Contributed to A/B experimentation infrastructure for recording and livestreaming features, managing multi-stage rollouts and post-launch metric analysis."
+        },
+        {
+          "title": "Hermetic Load Testing & Production Reliability",
+          "text": "Built hermetic integration and load testing infrastructure for recording post-processing pipelines to detect latency and reliability regressions before release. Participated in production on-call and on-duty rotations, mitigated live incidents, authored postmortems, drove Kotlin adoption, and mentored students as a Tech Exchange project coach."
+        }
+      ],
+      "technologies": [
+        { "name": "Java", "icon": "./assets/icons/tech/java.png" },
+        { "name": "Kotlin" },
+        { "name": "Distributed Systems" },
+        { "name": "Experimentation" },
+        { "name": "Integration & Load Testing", "icon": "./assets/icons/tech/testing.png" }
+      ]
+    }
+  ],
+  "internExperiences": [
     {
       "company": "Facebook",
       "role": "Software Engineering Intern",

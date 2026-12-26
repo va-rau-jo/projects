@@ -3,20 +3,35 @@
   "excludedRepos": [
     "projects",
     "va-rau-jo.github.io",
-    "bl_racer",
+    "brights_law",
     "SimpleToDo",
     "Flixster",
     "Bitter",
     "SimpleChat",
-    "binstagram"
+    "binstagram",
+    "chelseadle",
+    "CarbonZero",
+    "cartographer",
+    "cs-diversity"
   ],
   "overrides": {
+    "hashi-solver": {
+      "image": "https://raw.githubusercontent.com/va-rau-jo/hashi-solver/refs/heads/main/images/small3.PNG"
+    },
+    "calorieguessr": {
+      "description": "A fun daily game to test your calorie guessing knowledge!"
+    },
+    "tierlist": {
+      "description": "Create, edit, and view your friends' tier lists.",
+      "image": "./assets/images/tierlist.png"
+    },
     "Trender": {
       "title": "Trender",
       "description": "A web application utilizing the Spotify API to track monthly playlists and improve playlist management.",
       "image": "./assets/images/trender.png",
       "liveUrl": "https://spotify-trender.herokuapp.com/",
       "liveLabel": "Try it",
+      "sourceLabel": "Client",
       "extraSources": [
         {
           "label": "Server",
@@ -56,16 +71,10 @@
         { "name": "Selenium", "icon": "./assets/icons/tech/selenium.png" }
       ]
     },
-    "brights_law": {
+    "bl_racer": {
       "title": "BL Racer",
       "description": "A multiplayer game inspired by Bright's Law. Using the 3 numbers provided and addition, subtraction, multiplication, or division, reach a multiple of 10 before your opponent!",
       "image": "./assets/images/bl_racer.png",
-      "extraSources": [
-        {
-          "label": "Client",
-          "url": "https://github.com/va-rau-jo/bl_racer"
-        }
-      ],
       "contribution": "I was the sole contributor to this project, developing both the server and client.",
       "features": [
         "Allows for creating and joining of private lobbies",
@@ -80,6 +89,52 @@
     }
   },
   "externalProjects": [
+    {
+      "id": "camel",
+      "title": "Camel Up",
+      "description": "Similar to the hit board game CamelUp, roll dice and bet on camels to earn as much money as possible!",
+      "image": "./assets/images/camel-up.png",
+      "imagePosition": "top",
+      "liveUrl": "https://camel.lunenetworks.com",
+      "liveLabel": "Try it",
+      "isPrivate": true,
+      "contribution": "Sole developer — built the Go game engine, real-time Socket.IO server, and React + TypeScript frontend.",
+      "features": [
+        "Real-time multiplayer rooms for 2–6 players via shareable 5-character game codes",
+        "Full base Camel Up rules including stacking camels, crazy camels, desert tiles, leg bets, and secret overall bets",
+        "Automatic session persistence and reconnection so refreshing never loses your seat"
+      ],
+      "language": "Go",
+      "technologies": [
+        { "name": "Go" },
+        { "name": "React", "icon": "./assets/icons/tech/react.png" },
+        { "name": "TypeScript" },
+        { "name": "Socket.IO" }
+      ],
+      "lastUpdated": "2026-08-17T20:15:32Z"
+    },
+    {
+      "id": "clover",
+      "title": "So Clover",
+      "description": "Multiplayer online version of the cooperative word-association board game So Clover — write clever clues and help your team reconstruct each board.",
+      "image": "./assets/images/clover.png",
+      "imagePosition": "center 33%",
+      "isPrivate": true,
+      "contribution": "Sole developer — built the Go backend, Socket.IO room sync, and React + TypeScript frontend.",
+      "features": [
+        "Real-time cooperative multiplayer rooms with shareable game codes",
+        "Multiple word-list difficulty tiers (easy, medium, hard)",
+        "Mobile-friendly board UI with automatic reconnect handling"
+      ],
+      "language": "TypeScript",
+      "technologies": [
+        { "name": "TypeScript" },
+        { "name": "React", "icon": "./assets/icons/tech/react.png" },
+        { "name": "Go" },
+        { "name": "Socket.IO" }
+      ],
+      "lastUpdated": "2026-07-14T15:16:16Z"
+    },
     {
       "id": "uw-service-learning",
       "title": "UW Service-Learning Website",
