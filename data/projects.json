@@ -19,7 +19,9 @@
       "image": "https://raw.githubusercontent.com/va-rau-jo/hashi-solver/refs/heads/main/images/small3.PNG"
     },
     "calorieguessr": {
-      "description": "A fun daily game to test your calorie guessing knowledge!"
+      "description": "A fun daily game to test your calorie guessing knowledge!",
+      "image": "./assets/images/calorieguessr.png",
+      "imagePosition": "center 44%"
     },
     "tierlist": {
       "description": "Create, edit, and view your friends' tier lists.",
